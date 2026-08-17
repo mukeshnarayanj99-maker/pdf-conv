@@ -1,0 +1,21 @@
+services:
+  privconvert:
+    build: .
+    ports:
+      - "8000:8000"
+    read_only: true
+    tmpfs:
+      - /dev/shm:size=256m,mode=1777
+      - /tmp:size=32m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 768m
+    cpus: 2.0
+    environment:
+      MAX_FILE_BYTES: "26214400"
+      CONVERSION_TIMEOUT_SECONDS: "45"
+      CONVERSION_CONCURRENCY: "2"
+    restart: unless-stopped
